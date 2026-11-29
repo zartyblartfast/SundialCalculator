@@ -19,7 +19,10 @@ for (const field of ['latitude', 'diameter']) {
     }
 
     function commit() {
-        if (validate()) slider.value = number.value;
+        if (!validate()) return;
+        slider.value = number.value;
+        // The range may normalize a long decimal. Both controls show its committed value.
+        if (number.valueAsNumber !== Number(slider.value)) number.value = slider.value;
     }
 
     slider.addEventListener('input', () => {
@@ -28,6 +31,7 @@ for (const field of ['latitude', 'diameter']) {
     });
     number.addEventListener('input', validate);
     number.addEventListener('change', commit);
+    number.addEventListener('blur', commit);
     number.addEventListener('keydown', (event) => {
         if (event.key === 'Enter') commit();
     });

@@ -90,6 +90,31 @@ for (const [field, initial, min, max, fraction] of [
         assert.deepEqual(messages, []);
     });
 
+    test(`${field} commits on blur even without a native change event`, () => {
+        const { get } = loadPage();
+        const number = get(`${field}-number`), slider = get(`${field}-slider`);
+        number.value = fraction;
+        number.fire('keydown', { key: 'Enter' });
+        number.value = initial;
+        number.fire('input');
+        number.fire('blur');
+        assert.equal(slider.value, initial);
+    });
+
+    test(`${field} reflects the value actually accepted by the native range`, () => {
+        const { get } = loadPage();
+        const number = get(`${field}-number`), slider = get(`${field}-slider`);
+        let committed = initial;
+        // Simulate a range serializing fewer significant digits than a number input.
+        Object.defineProperty(slider, 'value', {
+            set(v) { committed = String(Number(Number(v).toPrecision(15))); },
+            get() { return committed; },
+        });
+        number.value = field === 'latitude' ? '35.12345678901234' : '625.1234567890123';
+        number.fire('change');
+        assert.equal(number.valueAsNumber, Number(slider.value));
+    });
+
     test(`${field} rejects invalid drafts and recovers via keyboard commit or slider`, () => {
         const { get, messages } = loadPage();
         const slider = get(`${field}-slider`);
