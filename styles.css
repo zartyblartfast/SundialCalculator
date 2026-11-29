@@ -1,89 +1,61 @@
-/* Header styling similar to the Atmospheric Pressure Visualizer */
+body {
+  margin: 0;
+  color: #14252e;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+}
+
 header {
   text-align: center;
-  background: linear-gradient(45deg, #b3ccdd, #6593f5, #0f2027);
-  padding: 25px 20px;
+  background: #0f2027;
+  padding: 1rem;
   color: white;
-  font-family: Arial, Helvetica, sans-serif;
 }
 
-header h1 {
-  margin: 0 0 10px 0;
-  font-weight: 300;
-  font-size: 2.5em;
-  letter-spacing: 1px;
-}
-
+header h1,
 header p {
   margin: 0;
-  font-weight: 400;
-  font-size: 1.1em;
 }
 
+main {
+  display: grid;
+  gap: 1rem 2rem;
+  max-width: 64rem;
+  margin-inline: auto;
+  padding: 0 1rem 1rem;
+  overflow-wrap: anywhere;
+}
 
-/* Style for the sundial containers (real and flat Earth) */
-#sundial-real, #sundial-flat {
+@media (min-width: 48rem) {
+  main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+fieldset {
+  min-inline-size: 0;
+  margin: 0 0 1rem;
+}
+
+label {
+  display: block;
+}
+
+input[type="range"],
+input[type="number"] {
+  display: block;
+  box-sizing: border-box;
   width: 100%;
-  max-width: 350px; /* Limit the size for visual clarity */
-  height: 350px; /* Set a consistent height for sundials */
-  border: 2px solid #ccc; /* Add a border for separation */
-  margin-bottom: 20px;
-  background-color: #fff; /* Set a clear background for sundials */
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  margin: 0.25rem 0 0.5rem;
+  font: inherit;
 }
 
-/* Style for gnomon diagrams */
-#gnomon-real, #gnomon-flat {
-  width: 100%;
-  max-width: 300px; /* Adjust size for clarity */
-  height: auto;
-  margin-bottom: 20px;
-  padding: 10px;
-  border: 1px solid #888;
-  background-color: #f9f9f9;
+input:focus-visible {
+  outline: 3px solid #005fcc;
+  outline-offset: 2px;
 }
 
-/* Styling for input buttons */
-input[type="radio"], input[type="number"], input[type="range"] {
-  margin-top: 10px;
-}
-
-/* Enhancing the button style */
-button {
-  padding: 10px 15px;
-  background-color: #4CAF50;
-  color: white;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-}
-
-button:hover {
-  background-color: #45a049;
-}
-
-/* Adjusting for collapsible content */
-.collapsible {
-  background-color: #777;
-  color: white;
-  cursor: pointer;
-  padding: 10px;
-  width: 100%;
-  border: none;
-  text-align: left;
-  outline: none;
-  font-size: 15px;
-}
-
-.collapsible:hover {
-  background-color: #555;
-}
-
-.content {
-  padding: 10px;
-  display: none;
-  overflow: hidden;
-  background-color: #f1f1f1;
+.input-error {
+  margin: 0;
+  color: #9c1c16;
 }
