@@ -1,18 +1,14 @@
 # Sundial Calculator
 
-This static preview validates input only. Conventional sundial, hypothetical flat-Earth sundial, and gnomon results are unavailable pending approved scientific validation. The preview does not calculate angles, draw diagrams, or provide dimensions.
+Open `index.html` directly in a modern browser. The calculator runs offline: no build, installation, location access or network connection is needed.
 
-## Preview locally
+## Inputs and interpretation
 
-From the repository root, using an existing Python 3 installation:
+The default is a historical example: 2024-06-21 15:00 with UTC+01:00 at 20° N, 15° E. Enter the effective UTC offset in minutes, including any daylight-saving adjustment exactly once. The calculator does not infer a time zone or decide whether a civil clock reading was repeated or skipped. Supported civil dates are 1901–2099; longitude is east-positive in [−180°, 180°).
 
-```sh
-python -m http.server 8000 --bind 127.0.0.1
-```
+The conventional model uses NOAA's approximate equation of time and declination, sampled in UTC. It distinguishes the geometric horizon, the approximate daylight threshold and whether a finite ideal shadow direction exists. Daily regimes use declination at local civil noon and do not predict exact sunrise or sunset times.
 
-Open `http://127.0.0.1:8000/`. Stop the server with Ctrl+C. No build or dependency installation is needed.
-
-The defaults are latitude 20°, diameter 260, Northern hemisphere, and Numbers. Both numeric controls accept fractions. A slider change updates its number field immediately. To apply a typed value, press Enter or leave the field. Invalid edits are flagged inline and leave the slider at its last valid value.
+The representative flat-plane hypothesis is a conditional equinox geometry synchronized to conventional apparent solar time for comparison only. Its horizontal and equatorial analogues are the same instrument. It does not predict civil time, seasons or visibility. The diagrams are not to scale, fabrication guidance or observational evidence. Drawing size and numerals do not affect calculations.
 
 ## Run regression tests
 
@@ -22,4 +18,4 @@ From the repository root, using an existing Node.js 22 or newer installation:
 node --test
 ```
 
-No package installation or server is needed. The tests check the static shell and exercise its input handlers against a minimal DOM harness; they do not replace browser checks of native keyboard behavior, accessibility, asset requests, or layout.
+The tests check scientific fixtures, analytic invariants, the static shell and the real presentation handlers against a minimal DOM harness. They do not replace browser checks of native controls, accessibility, asset requests or layout.

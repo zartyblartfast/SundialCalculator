@@ -14,11 +14,16 @@ test('one document and calculator with unique IDs', () => {
     assert.equal(new Set(ids).size, ids.length);
 });
 
-test('conventional, hypothetical and gnomon results are explicitly unavailable', () => {
-    for (const heading of ['Conventional sundial', 'Hypothetical flat-Earth sundial', 'Gnomon']) {
-        assert.ok(html.includes(`<h3>${heading}</h3>\n        <p>Unavailable pending approved scientific validation.</p>`), heading);
+test('calculator provides a labelled civil form and space for the primary comparison diagrams', () => {
+    assert.match(html, /<form\b[^>]+id="calculator"/);
+    for (const id of ['date', 'time', 'offsetMinutesEast', 'longitude']) {
+        assert.match(html, new RegExp(`<label\\b[^>]*for="${id}"`));
+        assert.match(html, new RegExp(`<input\\b[^>]*id="${id}"[^>]*\\brequired\\b`));
     }
-    assert.doesNotMatch(html, /<svg\b/i);
+    assert.match(html, /<div id="diagrams">/);
+    assert.match(html, /Representative flat-plane hypothesis/);
+    assert.match(html, /Explanatory[^.]*not to scale/);
+    assert.match(html, /<script src="science\.js" defer><\/script>\s*<script src="main\.js" defer>/);
 });
 
 test('page references only available local assets or an inline favicon', () => {

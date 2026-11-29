@@ -6,62 +6,100 @@
   <title>Sundial Calculator</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="styles.css">
+  <script src="science.js" defer></script>
   <script src="main.js" defer></script>
 </head>
 <body>
   <header>
-    <h1>Sundial Calculator</h1>
-    <p>Input preview only. No sundial calculations are performed.</p>
+    <div class="masthead">
+      <h1>Sundial Calculator</h1>
+      <p>Convert a local clock reading to apparent solar time and compare the resulting sundial directions.</p>
+    </div>
   </header>
 
   <main>
-    <section aria-labelledby="inputs-heading">
+    <section class="controls" aria-labelledby="inputs-heading">
       <h2 id="inputs-heading">Inputs</h2>
+      <form id="calculator" novalidate>
+        <fieldset>
+          <legend>Local civil date and time</legend>
+          <div class="civil-fields">
+            <div>
+              <label for="date">Local date</label>
+              <input type="date" id="date" min="1901-01-01" max="2099-12-31" value="2024-06-21" required aria-describedby="date-error">
+              <p id="date-error" class="input-error"></p>
+            </div>
+            <div>
+              <label for="time">Local time</label>
+              <input type="time" id="time" step="1" value="15:00" required aria-describedby="time-error">
+              <p id="time-error" class="input-error"></p>
+            </div>
+          </div>
+          <label for="offsetMinutesEast">Effective UTC offset (minutes)</label>
+          <input type="number" id="offsetMinutesEast" min="-840" max="840" step="1" value="60" required aria-describedby="offset-help offsetMinutesEast-error">
+          <p id="offset-help" class="help">Minutes east of UTC (e.g. 60 for UTC+01:00). Include any daylight-saving adjustment once. No time zone is inferred.</p>
+          <p id="offsetMinutesEast-error" class="input-error"></p>
+        </fieldset>
 
-      <fieldset>
-        <legend>Hemisphere</legend>
-        <label for="hemisphere-northern"><input type="radio" id="hemisphere-northern" name="hemisphere" value="northern" checked> Northern</label>
-        <label for="hemisphere-southern"><input type="radio" id="hemisphere-southern" name="hemisphere" value="southern"> Southern</label>
-      </fieldset>
+        <fieldset>
+          <legend>Hemisphere</legend>
+          <div class="choices">
+            <label for="hemisphere-northern"><input type="radio" id="hemisphere-northern" name="hemisphere" value="northern" checked> Northern</label>
+            <label for="hemisphere-southern"><input type="radio" id="hemisphere-southern" name="hemisphere" value="southern"> Southern</label>
+          </div>
+        </fieldset>
 
-      <fieldset>
-        <legend>Latitude (10°–70°)</legend>
-        <label for="latitude-slider">Latitude slider (degrees)</label>
-        <input type="range" id="latitude-slider" min="10" max="70" step="any" value="20">
-        <label for="latitude-number">Latitude (degrees)</label>
-        <input type="number" id="latitude-number" min="10" max="70" step="any" value="20" required aria-describedby="latitude-error">
-        <p id="latitude-error" class="input-error" aria-live="polite"></p>
-      </fieldset>
+        <fieldset>
+          <legend>Location</legend>
+          <label for="latitude-slider">Latitude slider (10°–70°)</label>
+          <input type="range" id="latitude-slider" min="10" max="70" step="any" value="20">
+          <label for="latitude-number">Latitude magnitude (degrees)</label>
+          <input type="number" id="latitude-number" min="10" max="70" step="any" value="20" required aria-describedby="latitude-error">
+          <p id="latitude-error" class="input-error" aria-live="polite"></p>
+          <label for="longitude">Longitude, east positive (degrees)</label>
+          <input type="number" id="longitude" min="-180" step="any" value="15" required aria-describedby="longitude-help longitude-error">
+          <p id="longitude-help" class="help">−180° inclusive to +180° exclusive. Use negative values for west.</p>
+          <p id="longitude-error" class="input-error"></p>
+        </fieldset>
 
-      <fieldset>
-        <legend>Sundial diameter (120–1000)</legend>
-        <label for="diameter-slider">Diameter slider</label>
-        <input type="range" id="diameter-slider" min="120" max="1000" step="any" value="260">
-        <label for="diameter-number">Diameter</label>
-        <input type="number" id="diameter-number" min="120" max="1000" step="any" value="260" required aria-describedby="diameter-error">
-        <p id="diameter-error" class="input-error" aria-live="polite"></p>
-      </fieldset>
+        <button type="submit">Calculate</button>
+        <p id="calculation-status" class="calculation-status" role="status" aria-atomic="true"></p>
 
-      <fieldset>
-        <legend>Numeral style</legend>
-        <label for="numerals-numbers"><input type="radio" id="numerals-numbers" name="numerals" value="numbers" checked> Numbers</label>
-        <label for="numerals-roman"><input type="radio" id="numerals-roman" name="numerals" value="roman"> Roman Numerals</label>
-      </fieldset>
+        <details class="display-options">
+          <summary>Drawing options</summary>
+          <fieldset>
+            <legend>Illustrated diameter (120–1000)</legend>
+            <label for="diameter-slider">Drawing diameter slider</label>
+            <input type="range" id="diameter-slider" min="120" max="1000" step="any" value="260">
+            <label for="diameter-number">Drawing diameter</label>
+            <input type="number" id="diameter-number" min="120" max="1000" step="any" value="260" required aria-describedby="diameter-help diameter-error">
+            <p id="diameter-help" class="help">Display units only; not physical dimensions.</p>
+            <p id="diameter-error" class="input-error" aria-live="polite"></p>
+          </fieldset>
+          <fieldset>
+            <legend>Numeral style</legend>
+            <label for="numerals-numbers"><input type="radio" id="numerals-numbers" name="numerals" value="numbers" checked> Numbers</label>
+            <label for="numerals-roman"><input type="radio" id="numerals-roman" name="numerals" value="roman"> Roman Numerals</label>
+          </fieldset>
+        </details>
+      </form>
+      <noscript><p>Enable JavaScript to run the calculator locally. It does not require an internet connection.</p></noscript>
     </section>
 
-    <section aria-labelledby="outputs-heading">
-      <h2 id="outputs-heading">Outputs</h2>
-      <section>
-        <h3>Conventional sundial</h3>
-        <p>Unavailable pending approved scientific validation.</p>
-      </section>
-      <section>
-        <h3>Hypothetical flat-Earth sundial</h3>
-        <p>Unavailable pending approved scientific validation.</p>
-      </section>
-      <section>
-        <h3>Gnomon</h3>
-        <p>Unavailable pending approved scientific validation.</p>
+    <section id="results" aria-labelledby="comparison-heading" hidden>
+      <h2 id="comparison-heading">Compare the sundials</h2>
+      <div id="solar-reading" class="solar-reading"></div>
+      <p class="help">Horizontal sundial and equatorial sundial diagrams are <strong>Explanatory — not to scale</strong>.</p>
+      <p id="synchronized-phase" class="help"></p>
+      <details class="assumptions">
+        <summary>Representative flat-plane hypothesis: assumptions and limits</summary>
+        <p>A north-centred level plane maps signed latitude to radius 1 − latitude/90 in orbit radii. North points inward in both hemispheres; east is tangent along increasing longitude. A nearby finite source above the plumb style moves on an equatorial circle with a vertical orbit axis and uniform 24-hour phase. Noon is near-side meridian alignment; straight centre rays determine direction.</p>
+        <p>This is an equinox reference synchronized to conventional LAST for comparison only, not a flat civil clock, seasonal forecast or visibility law. These are conditional calculations, not observations or empirical proof. Some southern bearings correspond to more than one phase.</p>
+      </details>
+      <div id="diagrams"></div>
+      <section class="solar-details" aria-labelledby="sun-heading">
+        <h3 id="sun-heading">Conventional solar position and daylight</h3>
+        <div id="solar-details"></div>
       </section>
     </section>
   </main>
